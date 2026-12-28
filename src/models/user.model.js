@@ -19,14 +19,21 @@ const userSchema = new mongoose.Schema({
         required: [true, "Password is required for creating an account"],
         minLength: [6, "Password should contain more than 6 character"],
         select: false
+    },
+    systemUser: {
+        type: Boolean,
+        default: false,
+        immutable: true,
+        select: false
     }
 }, {
     timestamps: true
 })
 
-// to check wether the password is changed or not
+// Pre-save hook: hashes the password before saving to MongoDB
 userSchema.pre("save", async function(){
 
+    // Only hash the password if it was modified (or is new)
     if(!this.isModified("password")) {
         return next()
     }

@@ -16,7 +16,7 @@ const ledgerSchema = new mongoose.Schema({
     },
     transaction: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: "transction",
+        ref: "transaction",
         required: [true, "Ledger must be associated with a transction"],
         index: true,
         immutable: true
