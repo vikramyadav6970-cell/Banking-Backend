@@ -19,10 +19,14 @@ const transactionRoutes = require('./routes/transaction.routes')
  */
 
 app.get('/', (req, res)=>{
-    res.status(200).json({
-        message: "Server is Live"
-    })
+    res.status(200).send("Server is Live")
 })
+
+app.get('/health', (req, res) => {
+  res.status(200).send('OK');
+});
+
+
 app.use('/api/auth', authRouter)
 app.use('/api/accounts',accountRouter)
 app.use("/api/transactions", transactionRoutes)
